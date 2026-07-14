@@ -206,9 +206,38 @@
     .platform-chip { padding: 8px 12px; border: 1px solid var(--line); border-radius: 7px; color: var(--navy); font-family: var(--mono); font-size: .67rem; font-weight: 500; letter-spacing: .04em; }
 
     /* Problem / value */
-    .problem-grid { display: grid; grid-template-columns: .82fr 1.18fr; gap: 72px; align-items: start; }
-    .problem-quote { margin: 34px 0 0; padding-left: 20px; border-left: 3px solid var(--teal); color: var(--slate); font-size: 1rem; }
-    .cost-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .problem-quote { max-width: 720px; margin: 46px 0 0; padding-left: 20px; border-left: 3px solid var(--teal); color: var(--slate); font-size: 1rem; }
+    .cost-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 24px; }
+
+    /* Untangle demo */
+    html:not(.js) .untangle { display: none; }
+    .untangle { margin-top: 56px; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--white); box-shadow: 0 20px 48px rgba(16, 29, 51, .08); }
+    .untangle-top { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; padding: 19px 24px; }
+    .untangle-title { margin: 0; color: var(--navy); font-size: 1.05rem; font-weight: 600; }
+    .untangle-title small { display: block; margin-top: 4px; color: var(--slate); font-family: var(--mono); font-size: .63rem; font-weight: 400; letter-spacing: .07em; text-transform: uppercase; }
+    .untangle-toggle { display: inline-flex; gap: 3px; padding: 4px; border: 1px solid var(--line); border-radius: 99px; background: var(--cloud); }
+    .untangle-toggle button { min-height: 34px; padding: 0 16px; border: 0; border-radius: 99px; background: transparent; color: var(--slate); font-family: var(--mono); font-size: .7rem; letter-spacing: .04em; transition: background .25s ease, color .25s ease; }
+    .untangle-toggle button[aria-pressed="true"] { background: var(--navy); color: var(--white); }
+    .untangle-scroll { overflow-x: auto; background: #0C1730; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 38px 38px; }
+    .untangle-stage { position: relative; width: 960px; height: 470px; margin: 0 auto; }
+    .untangle-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .u-edge { fill: none; stroke: #59677F; stroke-width: 1.8; opacity: .7; transition: stroke .7s ease, opacity .7s ease; }
+    .u-edge.review { stroke-dasharray: 6 6; }
+    .is-mapped .u-edge { stroke: var(--teal); opacity: .95; }
+    .is-mapped .u-edge.review { stroke: var(--amber); }
+    .u-node { position: absolute; left: 0; top: 0; width: 150px; padding: 9px 12px; border: 1px solid #3A4A64; border-radius: 8px; background: #17263B; color: #E8ECF3; box-shadow: 0 10px 22px rgba(1, 8, 18, .3); transition: border-color .7s ease; will-change: transform; }
+    .u-node b { display: block; overflow: hidden; font-family: var(--mono); font-size: .68rem; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+    .u-node small { display: block; overflow: hidden; color: #7E8DA3; font-family: var(--mono); font-size: .52rem; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; opacity: 0; transition: opacity .6s ease .45s; }
+    .is-mapped .u-node small { opacity: 1; }
+    .u-node::after { content: "?"; position: absolute; top: -9px; right: -9px; display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: var(--amber); color: #1B1405; font-family: var(--mono); font-size: .62rem; font-weight: 700; transition: opacity .5s ease, transform .5s ease; }
+    .is-mapped .u-node::after { opacity: 0; transform: scale(.4); }
+    .is-mapped .u-node[data-col="2"] { border-color: #5663D4; }
+    .is-mapped .u-node[data-col="3"] { border-color: #268F89; }
+    .u-col { position: absolute; top: 16px; transform: translateX(-50%); color: #8FA0B8; font-family: var(--mono); font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; opacity: 0; transition: opacity .7s ease .5s; }
+    .is-mapped .u-col { opacity: 1; }
+    .u-insight { position: absolute; left: 300px; bottom: 16px; padding: 7px 11px; border: 1px solid rgba(216, 146, 36, .4); border-radius: 7px; background: rgba(216, 146, 36, .12); color: #E6B869; font-family: var(--mono); font-size: .6rem; opacity: 0; transform: translateY(8px); transition: opacity .6s ease .85s, transform .6s ease .85s; }
+    .is-mapped .u-insight { opacity: 1; transform: none; }
+    .untangle-foot { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between; padding: 15px 24px; border-top: 1px solid var(--line); color: var(--slate); font-family: var(--mono); font-size: .68rem; }
     .cost-card { min-height: 184px; padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--white); }
     .cost-card .icon { display: grid; place-items: center; width: 38px; height: 38px; margin-bottom: 20px; border-radius: 10px; background: #EBEDFF; color: var(--indigo); font-family: var(--mono); font-size: .75rem; font-weight: 500; }
     .cost-card h3 { margin: 0 0 8px; color: var(--navy); font-size: 1.02rem; }
@@ -228,11 +257,11 @@
     .inventory-bars span:nth-child(1) { width: 90%; background: var(--indigo); }
     .inventory-bars span:nth-child(2) { width: 72%; background: var(--teal); }
     .inventory-bars span:nth-child(3) { width: 58%; }
-    .dependency-chain { display: flex; align-items: center; justify-content: space-between; height: 100%; }
+    .dependency-chain { display: flex; align-items: center; justify-content: space-between; }
     .dependency-chain i { width: 28px; height: 28px; border: 2px solid var(--teal); border-radius: 50%; background: var(--white); }
     .dependency-chain b { flex: 1; height: 2px; background: var(--teal); }
     .dependency-chain i:nth-of-type(2) { border-color: var(--indigo); }
-    .wave-mini { display: flex; align-items: end; gap: 8px; height: 100%; }
+    .wave-mini { display: flex; align-items: end; gap: 8px; }
     .wave-mini span { display: grid; place-items: center; flex: 1; height: 44%; border-radius: 6px 6px 2px 2px; background: #DDE2EA; color: var(--slate); font-family: var(--mono); font-size: .56rem; }
     .wave-mini span:nth-child(2) { height: 67%; background: var(--teal-soft); color: #187B76; }
     .wave-mini span:nth-child(3) { height: 88%; background: #E5E7FF; color: var(--indigo-dark); }
@@ -311,11 +340,58 @@
     .footer-meta { text-align: right; font-size: .78rem; }
     .footer-meta b { display: block; color: #C7D0DF; font-weight: 500; }
 
+    /* Motion */
+    .cost-card, .security-card, .workflow-card, .platform-chip { transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+    .cost-card:hover, .security-card:hover, .workflow-card:hover { transform: translateY(-4px); border-color: #C4CDE1; box-shadow: 0 16px 34px rgba(16, 29, 51, .09); }
+    .platform-chip:hover { transform: translateY(-2px); border-color: var(--indigo); color: var(--indigo); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes rise-in {
+        from { opacity: 0; transform: translateY(26px); }
+        to { opacity: 1; transform: none; }
+      }
+      .hero-eyebrow, .hero h1, .hero-lede, .hero-actions, .assurance { animation: rise-in .75s cubic-bezier(.22, .61, .2, 1) both; }
+      .hero h1 { animation-delay: .1s; }
+      .hero-lede { animation-delay: .2s; }
+      .hero-actions { animation-delay: .3s; }
+      .assurance { animation-delay: .42s; }
+      .product-shell { animation: rise-in .85s cubic-bezier(.22, .61, .2, 1) .3s both; }
+
+      @keyframes insight-pulse {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(216, 146, 36, .3); }
+        50% { box-shadow: 0 0 0 7px rgba(216, 146, 36, 0); }
+      }
+      .insight, .u-insight { animation: insight-pulse 2.8s ease-in-out infinite; }
+
+      html.js [data-reveal] { opacity: 0; }
+      html.js [data-reveal].is-in { opacity: 1; animation: rise-in .7s cubic-bezier(.22, .61, .2, 1); }
+
+      html.js .inventory-bars span { transform: scaleX(0); transform-origin: left; transition: transform .9s cubic-bezier(.22, .61, .2, 1); }
+      html.js .workflow-card.is-in .inventory-bars span { transform: none; }
+      html.js .workflow-card.is-in .inventory-bars span:nth-child(2) { transition-delay: .12s; }
+      html.js .workflow-card.is-in .inventory-bars span:nth-child(3) { transition-delay: .24s; }
+      html.js .wave-mini span { transform: scaleY(0); transform-origin: bottom; transition: transform .8s cubic-bezier(.22, .61, .2, 1); }
+      html.js .workflow-card.is-in .wave-mini span { transform: none; }
+      html.js .workflow-card.is-in .wave-mini span:nth-child(2) { transition-delay: .14s; }
+      html.js .workflow-card.is-in .wave-mini span:nth-child(3) { transition-delay: .28s; }
+      html.js .dependency-chain i { transform: scale(0); transition: transform .45s cubic-bezier(.34, 1.4, .5, 1); }
+      html.js .dependency-chain b { transform: scaleX(0); transform-origin: left; transition: transform .45s ease; }
+      html.js .workflow-card.is-in .dependency-chain i, html.js .workflow-card.is-in .dependency-chain b { transform: none; }
+      html.js .workflow-card.is-in .dependency-chain b:nth-of-type(1) { transition-delay: .15s; }
+      html.js .workflow-card.is-in .dependency-chain i:nth-of-type(2) { transition-delay: .3s; }
+      html.js .workflow-card.is-in .dependency-chain b:nth-of-type(2) { transition-delay: .45s; }
+      html.js .workflow-card.is-in .dependency-chain i:nth-of-type(3) { transition-delay: .6s; }
+
+      html.js .edge.draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.15s ease .25s, opacity .2s ease; }
+      html.js .graph-card:not(.is-in) .edge.draw { opacity: 0; }
+      html.js .graph-card.is-in .edge.draw { stroke-dashoffset: 0; }
+    }
+
     @media (max-width: 1020px) {
-      .hero-grid, .problem-grid, .evidence-layout, .cta-grid { grid-template-columns: 1fr; }
+      .hero-grid, .evidence-layout, .cta-grid { grid-template-columns: 1fr; }
       .hero-grid { gap: 48px; }
       .hero-copy { max-width: 790px; }
-      .problem-grid { gap: 44px; }
+      .cost-grid { grid-template-columns: 1fr 1fr; }
       .workflow { grid-template-columns: 1fr; }
       .workflow-card { min-height: 280px; }
       .security-grid { grid-template-columns: 1fr 1fr; }
@@ -342,6 +418,7 @@
       .map-node { display: none; }
       .insight { left: 18px; }
       .platform-inner, .workflow-head, .footer-inner { align-items: flex-start; flex-direction: column; }
+      .untangle-top, .untangle-foot { padding: 15px 18px; }
       .platform-list { justify-content: flex-start; }
       .cost-grid, .audience-grid, .security-grid { grid-template-columns: 1fr; }
       .audience-card { padding: 28px; }
@@ -414,9 +491,9 @@
           <div class="shell-body">
             <p class="sample-label">Illustrative sample estate</p>
             <div class="metric-row">
-              <div class="metric"><b>4</b><span>platforms mapped</span></div>
-              <div class="metric"><b>8,412</b><span>assets inventoried</span></div>
-              <div class="metric"><b>6</b><span>planned waves</span></div>
+              <div class="metric"><b data-count="4">4</b><span>platforms mapped</span></div>
+              <div class="metric"><b data-count="8412">8,412</b><span>assets inventoried</span></div>
+              <div class="metric"><b data-count="6">6</b><span>planned waves</span></div>
             </div>
             <div class="mini-map" aria-label="Source-to-screen dependency path">
               <svg viewBox="0 0 640 282" preserveAspectRatio="none" aria-hidden="true">
@@ -424,6 +501,8 @@
                 <path class="map-edge review" d="M120 180 C200 180 190 132 270 132"/>
                 <path class="map-edge active" d="M330 124 C414 124 391 89 478 89"/>
                 <path class="map-edge" d="M330 134 C420 134 390 207 478 207"/>
+                <circle class="flow" r="3.4" fill="#8F98FF"><animateMotion dur="2.4s" repeatCount="indefinite" path="M330 124 C414 124 391 89 478 89"/></circle>
+                <circle class="flow" r="3.2" fill="#4FC6BF"><animateMotion dur="3.2s" begin="1s" repeatCount="indefinite" path="M120 78 C205 78 185 120 270 120"/></circle>
               </svg>
               <div class="map-node node-a"><b>billing.payments</b><small>PostgreSQL · table</small></div>
               <div class="map-node node-b"><b>sales.orders</b><small>Azure SQL · table</small></div>
@@ -457,30 +536,49 @@
     </section>
 
     <section class="section" id="problem">
-      <div class="wrap problem-grid">
-        <div>
-          <p class="kicker">The planning gap</p>
-          <h2 class="section-title">An inventory tells you what exists. A topology tells you what happens next.</h2>
-          <p class="section-lede">Migration risk lives in the connections between databases, transformation logic, semantic models, and dashboards. Those connections rarely fit in one platform catalog—or one spreadsheet.</p>
-          <p class="problem-quote">Linetria gives every stakeholder the same evidence-backed view of scope, impact, and sequencing.</p>
+      <div class="wrap">
+        <p class="kicker" data-reveal>The planning gap</p>
+        <h2 class="section-title" data-reveal="1">An inventory tells you what exists. A topology tells you what happens next.</h2>
+        <p class="section-lede" data-reveal="2">Migration risk lives in the connections between databases, transformation logic, semantic models, and dashboards. Those connections rarely fit in one platform catalog—or one spreadsheet.</p>
+
+        <div class="untangle" data-reveal="2">
+          <div class="untangle-top">
+            <p class="untangle-title">The same estate, before and after Linetria.<small>Sample: revenue + customer analytics path</small></p>
+            <div class="untangle-toggle" role="group" aria-label="Choose estate view">
+              <button type="button" id="u-before" aria-pressed="true">Today</button>
+              <button type="button" id="u-after" aria-pressed="false">With Linetria</button>
+            </div>
+          </div>
+          <div class="untangle-scroll">
+            <div class="untangle-stage" id="untangle-stage" role="img" aria-label="Animated demonstration: eleven undocumented assets in a tangle of unknown dependencies reorganize into a mapped lineage graph with sources, transformations, curated tables, and reports, including two links flagged for review.">
+              <svg viewBox="0 0 960 470" aria-hidden="true"></svg>
+              <div class="u-insight">2 inferred links need review before anything moves</div>
+            </div>
+          </div>
+          <div class="untangle-foot">
+            <span class="u-status" id="u-status" aria-live="polite">11 assets · dependencies undocumented · blast radius of change: unknown</span>
+            <span>metadata only · read-only</span>
+          </div>
         </div>
+
+        <p class="problem-quote" data-reveal>Linetria gives every stakeholder the same evidence-backed view of scope, impact, and sequencing.</p>
         <div class="cost-grid">
-          <article class="cost-card">
+          <article class="cost-card" data-reveal>
             <div class="icon">01</div>
             <h3>Scope you can explain</h3>
             <p>Turn scattered metadata into a cross-platform inventory with visible coverage and known gaps.</p>
           </article>
-          <article class="cost-card">
+          <article class="cost-card" data-reveal="1">
             <div class="icon">02</div>
             <h3>Impact you can trace</h3>
             <p>See which pipelines, models, reports, and teams are affected before a change is approved.</p>
           </article>
-          <article class="cost-card">
+          <article class="cost-card" data-reveal="2">
             <div class="icon">03</div>
             <h3>Work you can sequence</h3>
             <p>Group assets into dependency-aware waves and surface the coordination points between them.</p>
           </article>
-          <article class="cost-card">
+          <article class="cost-card" data-reveal="3">
             <div class="icon">04</div>
             <h3>Risk you can act on</h3>
             <p>Separate confirmed, inferred, broken, and unresolved relationships instead of hiding uncertainty.</p>
@@ -492,26 +590,26 @@
     <section class="section section-white" id="workflow">
       <div class="wrap">
         <div class="workflow-head">
-          <div>
+          <div data-reveal>
             <p class="kicker">From metadata to decision</p>
             <h2 class="section-title">One practical workflow from discovery to migration plan.</h2>
           </div>
-          <p class="workflow-note">Designed to help teams move together—from the first architecture review to a cutover sequence everyone can defend.</p>
+          <p class="workflow-note" data-reveal="1">Designed to help teams move together—from the first architecture review to a cutover sequence everyone can defend.</p>
         </div>
         <div class="workflow">
-          <article class="workflow-card">
+          <article class="workflow-card" data-reveal>
             <span class="step-no">01 / See the estate</span>
             <h3>Discover what is really there.</h3>
             <p>Build a normalized inventory of systems, schemas, tables, views, procedures, models, and reporting assets.</p>
             <div class="workflow-visual inventory-bars" aria-hidden="true"><span></span><span></span><span></span></div>
           </article>
-          <article class="workflow-card">
+          <article class="workflow-card" data-reveal="1">
             <span class="step-no">02 / Understand impact</span>
             <h3>Trace what depends on what.</h3>
             <p>Explore upstream and downstream relationships, inspect the evidence, and measure the blast radius of change.</p>
             <div class="workflow-visual dependency-chain" aria-hidden="true"><i></i><b></b><i></i><b></b><i></i></div>
           </article>
-          <article class="workflow-card">
+          <article class="workflow-card" data-reveal="2">
             <span class="step-no">03 / Plan the move</span>
             <h3>Turn the graph into action.</h3>
             <p>Create dependency-aware waves, identify cycles and coordination points, and export a plan teams can use.</p>
@@ -523,11 +621,11 @@
 
     <section class="section" id="teams">
       <div class="wrap">
-        <p class="kicker">Built for the room</p>
-        <h2 class="section-title">Friendly to the people approving the move—and the people making it happen.</h2>
-        <p class="section-lede">Linetria keeps executive outcomes and technical evidence connected, so decisions do not get lost in translation.</p>
+        <p class="kicker" data-reveal>Built for the room</p>
+        <h2 class="section-title" data-reveal="1">Friendly to the people approving the move—and the people making it happen.</h2>
+        <p class="section-lede" data-reveal="2">Linetria keeps executive outcomes and technical evidence connected, so decisions do not get lost in translation.</p>
         <div class="audience-grid">
-          <article class="audience-card leaders">
+          <article class="audience-card leaders" data-reveal>
             <span class="audience-tag">For VPs + modernization leaders</span>
             <h3>Make the decision with a clearer risk picture.</h3>
             <p>Move from “we think” to a shared, reviewable view of scope and readiness.</p>
@@ -538,7 +636,7 @@
               <li>Give steering groups a defensible plan and evidence trail</li>
             </ul>
           </article>
-          <article class="audience-card teams">
+          <article class="audience-card teams" data-reveal="1">
             <span class="audience-tag">For architects + technical teams</span>
             <h3>Spend less time reconstructing the estate by hand.</h3>
             <p>Give engineers and platform owners a practical workbench for discovery and planning.</p>
@@ -555,16 +653,16 @@
 
     <section class="section section-navy" id="evidence">
       <div class="wrap">
-        <p class="kicker">Evidence-backed lineage</p>
-        <h2 class="section-title">Know why every connection exists.</h2>
-        <p class="section-lede">Linetria combines catalog dependencies, declared constraints, native lineage, and parsed SQL—then keeps confirmed, inferred, and unresolved relationships visibly distinct.</p>
+        <p class="kicker" data-reveal>Evidence-backed lineage</p>
+        <h2 class="section-title" data-reveal="1">Know why every connection exists.</h2>
+        <p class="section-lede" data-reveal="2">Linetria combines catalog dependencies, declared constraints, native lineage, and parsed SQL—then keeps confirmed, inferred, and unresolved relationships visibly distinct.</p>
         <div class="evidence-layout">
           <div class="evidence-points">
-            <article class="evidence-point"><span class="status"></span><div><h3>Catalog + declared</h3><p>Direct platform evidence and defined relationships.</p></div></article>
-            <article class="evidence-point"><span class="status"></span><div><h3>Native + parsed</h3><p>Platform lineage and dependencies found in SQL logic.</p></div></article>
-            <article class="evidence-point review"><span class="status"></span><div><h3>Inferred + unresolved</h3><p>Clearly labeled for review—never presented as known fact.</p></div></article>
+            <article class="evidence-point" data-reveal><span class="status"></span><div><h3>Catalog + declared</h3><p>Direct platform evidence and defined relationships.</p></div></article>
+            <article class="evidence-point" data-reveal="1"><span class="status"></span><div><h3>Native + parsed</h3><p>Platform lineage and dependencies found in SQL logic.</p></div></article>
+            <article class="evidence-point review" data-reveal="2"><span class="status"></span><div><h3>Inferred + unresolved</h3><p>Clearly labeled for review—never presented as known fact.</p></div></article>
           </div>
-          <div class="graph-card">
+          <div class="graph-card" data-reveal="1">
             <div class="graph-toolbar">
               <span>Sample dependency path · confidence visible</span>
               <div class="confidence-control">
@@ -580,10 +678,10 @@
                   <marker id="arrowIndigo" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#5965E8"/></marker>
                   <marker id="arrowAmber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#D89224"/></marker>
                 </defs>
-                <path class="edge" data-confidence="1.00" d="M156 78C205 78 190 128 239 128" marker-end="url(#arrowTeal)"/>
+                <path class="edge draw" pathLength="1" data-confidence="1.00" d="M156 78C205 78 190 128 239 128" marker-end="url(#arrowTeal)"/>
                 <path class="edge inferred" data-confidence="0.60" d="M156 216C205 216 190 148 239 148" marker-end="url(#arrowAmber)"/>
-                <path class="edge selected" data-confidence="0.95" d="M375 138C418 138 407 101 450 101" marker-end="url(#arrowIndigo)"/>
-                <path class="edge" data-confidence="0.90" d="M375 151C418 151 408 226 450 226" marker-end="url(#arrowTeal)"/>
+                <path class="edge selected draw" pathLength="1" data-confidence="0.95" d="M375 138C418 138 407 101 450 101" marker-end="url(#arrowIndigo)"/>
+                <path class="edge draw" pathLength="1" data-confidence="0.90" d="M375 151C418 151 408 226 450 226" marker-end="url(#arrowTeal)"/>
                 <text class="edge-label" data-confidence="1.00" x="191" y="94">catalog · 1.00</text>
                 <text class="edge-label" data-confidence="0.60" x="182" y="197">inferred · 0.60</text>
                 <text class="edge-label" data-confidence="0.95" x="394" y="116">native · 0.95</text>
@@ -603,25 +701,25 @@
 
     <section class="section section-white" id="security">
       <div class="wrap">
-        <p class="kicker">Enterprise-ready by design</p>
-        <h2 class="section-title">Work within real access constraints.</h2>
-        <p class="section-lede">Give security teams and platform owners a deployment conversation grounded in least privilege, transparent extraction, and clear coverage.</p>
+        <p class="kicker" data-reveal>Enterprise-ready by design</p>
+        <h2 class="section-title" data-reveal="1">Work within real access constraints.</h2>
+        <p class="section-lede" data-reveal="2">Give security teams and platform owners a deployment conversation grounded in least privilege, transparent extraction, and clear coverage.</p>
         <div class="security-grid">
-          <article class="security-card"><div class="security-icon">01</div><h3>Metadata only</h3><p>Map structure, definitions, and dependencies without reading business records or row-level data.</p></article>
-          <article class="security-card"><div class="security-icon">02</div><h3>Read-only access</h3><p>Use minimal-privilege credentials and reviewable platform-specific extraction queries.</p></article>
-          <article class="security-card"><div class="security-icon">03</div><h3>Offline extraction</h3><p>Use DBA-run script packs when direct connectivity is restricted or unavailable.</p></article>
-          <article class="security-card"><div class="security-icon">04</div><h3>Visible uncertainty</h3><p>See missing permissions, failed parses, unresolved references, and coverage gaps.</p></article>
+          <article class="security-card" data-reveal><div class="security-icon">01</div><h3>Metadata only</h3><p>Map structure, definitions, and dependencies without reading business records or row-level data.</p></article>
+          <article class="security-card" data-reveal="1"><div class="security-icon">02</div><h3>Read-only access</h3><p>Use minimal-privilege credentials and reviewable platform-specific extraction queries.</p></article>
+          <article class="security-card" data-reveal="2"><div class="security-icon">03</div><h3>Offline extraction</h3><p>Use DBA-run script packs when direct connectivity is restricted or unavailable.</p></article>
+          <article class="security-card" data-reveal="3"><div class="security-icon">04</div><h3>Visible uncertainty</h3><p>See missing permissions, failed parses, unresolved references, and coverage gaps.</p></article>
         </div>
       </div>
     </section>
 
     <section class="cta-section" id="readiness">
       <div class="wrap cta-grid">
-        <div>
+        <div data-reveal>
           <h2>Build the map before the migration.</h2>
           <p>Start with a focused readiness conversation. We’ll look at your platforms, access constraints, reporting layer, and the decisions your team needs to make.</p>
         </div>
-        <form class="capture" id="readiness-form" novalidate>
+        <form class="capture" id="readiness-form" novalidate data-reveal="1">
           <label for="work-email">Work email</label>
           <div class="capture-row">
             <input id="work-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
@@ -646,6 +744,10 @@
 
   <script>
     (function () {
+      document.documentElement.classList.add('js');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* Confidence floor on the evidence graph */
       const range = document.getElementById('confidence');
       const output = document.getElementById('confidence-output');
       const graphItems = document.querySelectorAll('[data-confidence]');
@@ -661,6 +763,7 @@
       range.addEventListener('input', applyConfidenceFloor);
       applyConfidenceFloor();
 
+      /* Readiness form */
       const form = document.getElementById('readiness-form');
       const email = document.getElementById('work-email');
       const status = document.getElementById('form-status');
@@ -675,6 +778,186 @@
         status.textContent = 'Thanks — your readiness request is noted for this prototype.';
         form.reset();
       });
+
+      if (reduceMotion) {
+        document.querySelectorAll('.mini-map circle.flow').forEach(function (dot) { dot.remove(); });
+      }
+
+      /* Scroll reveals */
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            revealObserver.unobserve(el);
+            const wait = reduceMotion ? 0 : Number(el.getAttribute('data-reveal') || 0) * 90;
+            window.setTimeout(function () { el.classList.add('is-in'); }, wait);
+          });
+        }, { threshold: 0.15, rootMargin: '0px 0px -36px' });
+        document.querySelectorAll('[data-reveal]').forEach(function (el) { revealObserver.observe(el); });
+      } else {
+        document.querySelectorAll('[data-reveal]').forEach(function (el) { el.classList.add('is-in'); });
+      }
+
+      /* Metric count-up */
+      if (!reduceMotion && 'IntersectionObserver' in window) {
+        const countObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            countObserver.unobserve(entry.target);
+            const el = entry.target;
+            const target = Number(el.dataset.count);
+            const start = performance.now();
+            const duration = 1300;
+            (function tick(now) {
+              const p = Math.min(1, (now - start) / duration);
+              const value = Math.round(target * (1 - Math.pow(1 - p, 3)));
+              el.textContent = value.toLocaleString('en-US');
+              if (p < 1) requestAnimationFrame(tick);
+            }(start));
+          });
+        }, { threshold: 0.6 });
+        document.querySelectorAll('[data-count]').forEach(function (el) { countObserver.observe(el); });
+      }
+
+      /* Untangle demo: the same estate, before and after Linetria */
+      const stage = document.getElementById('untangle-stage');
+      if (stage) {
+        const svg = stage.querySelector('svg');
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const NODE_W = 150;
+        const NODE_CY = 24;
+        // ox/oy: mapped layout · cx/cy: tangled layout (960 × 470 canvas)
+        const NODES = [
+          { name: 'billing.payments', type: 'PostgreSQL · table', col: 0, ox: 20, oy: 60, cx: 150, cy: 330 },
+          { name: 'sales.orders', type: 'Azure SQL · table', col: 0, ox: 20, oy: 160, cx: 640, cy: 260 },
+          { name: 'ops.shipments', type: 'PostgreSQL · table', col: 0, ox: 20, oy: 260, cx: 70, cy: 100 },
+          { name: 'crm.accounts', type: 'Azure SQL · table', col: 0, ox: 20, oy: 360, cx: 470, cy: 50 },
+          { name: 'rev_recognition', type: 'Snowflake · view', col: 1, ox: 270, oy: 90, cx: 300, cy: 180 },
+          { name: 'stg_orders', type: 'Snowflake · view', col: 1, ox: 270, oy: 210, cx: 740, cy: 60 },
+          { name: 'cust_dim', type: 'Snowflake · view', col: 1, ox: 270, oy: 330, cx: 520, cy: 380 },
+          { name: 'gold.revenue_daily', type: 'Databricks · table', col: 2, ox: 520, oy: 140, cx: 100, cy: 210 },
+          { name: 'gold.customer_360', type: 'Databricks · table', col: 2, ox: 520, oy: 290, cx: 780, cy: 380 },
+          { name: 'exec_revenue', type: 'Power BI · report', col: 3, ox: 770, oy: 120, cx: 330, cy: 300 },
+          { name: 'churn_dash', type: 'Power BI · report', col: 3, ox: 770, oy: 280, cx: 560, cy: 150 }
+        ];
+        const EDGES = [
+          [0, 4], [1, 5], [1, 4, true], [2, 5], [3, 6],
+          [4, 7], [5, 7], [5, 8, true], [6, 8],
+          [7, 9], [7, 10], [8, 10]
+        ];
+        const COLUMNS = ['Sources', 'Transformations', 'Curated', 'Reports'];
+
+        COLUMNS.forEach(function (label, i) {
+          const el = document.createElement('div');
+          el.className = 'u-col';
+          el.textContent = label;
+          el.style.left = (95 + i * 250) + 'px';
+          stage.appendChild(el);
+        });
+
+        const edgeEls = EDGES.map(function (edge) {
+          const path = document.createElementNS(svgNS, 'path');
+          path.setAttribute('class', 'u-edge' + (edge[2] ? ' review' : ''));
+          svg.appendChild(path);
+          return path;
+        });
+
+        const nodeEls = NODES.map(function (node) {
+          const el = document.createElement('div');
+          el.className = 'u-node';
+          el.dataset.col = String(node.col);
+          const name = document.createElement('b');
+          name.textContent = node.name;
+          const type = document.createElement('small');
+          type.textContent = node.type;
+          el.appendChild(name);
+          el.appendChild(type);
+          stage.appendChild(el);
+          return el;
+        });
+
+        // Deterministic pseudo-random tangle offsets per edge
+        function tangle(i, k) {
+          const s = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453;
+          return (s - Math.floor(s)) * 2 - 1;
+        }
+
+        function render(e) {
+          const k = 1 - e;
+          NODES.forEach(function (node, i) {
+            node.x = node.cx + (node.ox - node.cx) * e;
+            node.y = node.cy + (node.oy - node.cy) * e;
+            nodeEls[i].style.transform = 'translate(' + node.x + 'px,' + node.y + 'px)';
+          });
+          EDGES.forEach(function (edge, i) {
+            const a = NODES[edge[0]];
+            const b = NODES[edge[1]];
+            const x1 = a.x + NODE_W, y1 = a.y + NODE_CY;
+            const x2 = b.x, y2 = b.y + NODE_CY;
+            const dx = Math.max(40, (x2 - x1) * 0.45);
+            const c1x = x1 + dx + tangle(i, 1) * 190 * k;
+            const c1y = y1 + tangle(i, 2) * 240 * k;
+            const c2x = x2 - dx + tangle(i, 3) * 190 * k;
+            const c2y = y2 + tangle(i, 4) * 240 * k;
+            edgeEls[i].setAttribute('d', 'M' + x1 + ' ' + y1 + 'C' + c1x + ' ' + c1y + ' ' + c2x + ' ' + c2y + ' ' + x2 + ' ' + y2);
+          });
+        }
+
+        const btnBefore = document.getElementById('u-before');
+        const btnAfter = document.getElementById('u-after');
+        const untangleStatus = document.getElementById('u-status');
+        let current = 0;
+        let rafId = null;
+
+        function easeInOut(t) {
+          return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        }
+
+        function go(mapped) {
+          stage.classList.toggle('is-mapped', mapped);
+          btnBefore.setAttribute('aria-pressed', String(!mapped));
+          btnAfter.setAttribute('aria-pressed', String(mapped));
+          untangleStatus.textContent = mapped
+            ? '11 assets · 12 dependencies mapped · 2 flagged for review · wave plan ready'
+            : '11 assets · dependencies undocumented · blast radius of change: unknown';
+          if (rafId) cancelAnimationFrame(rafId);
+          const from = current;
+          const to = mapped ? 1 : 0;
+          if (reduceMotion || from === to) {
+            current = to;
+            render(current);
+            return;
+          }
+          const start = performance.now();
+          const duration = 1200;
+          (function step(now) {
+            const p = Math.min(1, (now - start) / duration);
+            current = from + (to - from) * easeInOut(p);
+            render(current);
+            rafId = p < 1 ? requestAnimationFrame(step) : null;
+          }(start));
+        }
+
+        render(0);
+
+        let interacted = false;
+        btnBefore.addEventListener('click', function () { interacted = true; go(false); });
+        btnAfter.addEventListener('click', function () { interacted = true; go(true); });
+
+        if ('IntersectionObserver' in window) {
+          const stageObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              stageObserver.disconnect();
+              window.setTimeout(function () { if (!interacted) go(true); }, 900);
+            });
+          }, { threshold: 0.35 });
+          stageObserver.observe(stage);
+        } else {
+          go(true);
+        }
+      }
     }());
   </script>
 </body>
